@@ -20,23 +20,38 @@ const customerType = "member";
 
 // 1
 function getCategoryDiscount(category) {
-    for (let product of products) {
-        let discount = 0;
-
-        switch (product.category) {
-            case "gear":
-                discount = .10;
-                break;
-            case "appaerl":
-                discount = .15;
-                break;
-            case "snacks":
-                discount = .08;
-            case "access":
-                discount = 0.5;
-                break;
-                default: 0;
-                    discount = 0;
-        };
+    switch (category) {
+        case "gear":
+            return .1
+            break;
+        case "apparel":
+            return .15
+            break;
+        case "snacks":
+            return .08
+            break;
+        case "access":
+            return .05
+            break;
+        default:
+            return 0
+            break;
     }
 }
+
+//2
+function priceAfterCategoryDiscount(product) {
+    rate = getCategoryDiscount(product.category)
+    return product.price * (1 - rate)
+}
+
+//3
+function findProductById(id) {
+    for (let product of products) {
+        if (product.id === id) {
+            return product
+        } else {
+            return null
+        }
+    }    
+};
